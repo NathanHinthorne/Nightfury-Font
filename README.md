@@ -5,7 +5,9 @@
 
 Nightfury Font is a hand-drawn font source repository. It contains PNG
 glyphs, traced SVG glyphs, and generated TrueType (`.ttf`) fonts for the
-A-Z and a-z alphabet.
+A-Z and a-z alphabet. Inspired by nordic runes, specifically the artwork from
+a book that Hiccup reads in *How to Train Your Dragon*.
+![alt text](image-2.png)
 
 The repository includes a build script that converts PNG artwork to SVG
 paths with VTracer and compiles the paths into a TTF with FontTools.
