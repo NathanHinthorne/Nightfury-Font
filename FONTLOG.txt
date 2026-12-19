@@ -1,0 +1,13 @@
+FONTLOG
+
+Project: Nightfury
+
+Version 1.0
+- Initial public release.
+- Created original glyph designs.
+- Compiled font using Python and FontTools.
+- Licensed under the SIL Open Font License 1.1.
+
+Designer: Nathan Hinthorne
+License: SIL Open Font License 1.1
+Website: https://openfontlicense.org/
