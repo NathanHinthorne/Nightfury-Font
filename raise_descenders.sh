@@ -23,6 +23,7 @@ descenders=(g j p q y)
 files=()
 widths=()
 heights=()
+top_margins=()
 descender_height=0
 
 for file in "$TARGET_DIR"/*.png; do
@@ -47,9 +48,20 @@ for file in "$TARGET_DIR"/*.png; do
             descender_height="$height"
         fi
     else
+        trim_geometry="$(magick "$file" \
+            -background white \
+            -alpha remove \
+            -alpha off \
+            -format '%@' info:)"
+        if [[ ! "$trim_geometry" =~ ^[0-9]+x[0-9]+\+[0-9]+\+([0-9]+)$ ]]; then
+            echo "Could not determine visible glyph bounds: $file" >&2
+            exit 1
+        fi
+
         files+=("$file")
         widths+=("$width")
         heights+=("$height")
+        top_margins+=("${BASH_REMATCH[1]}")
     fi
 done
 
@@ -72,27 +84,44 @@ if [[ ! "$amount" =~ ^[0-9]+$ ]]; then
     exit 2
 fi
 amount=$((10#$amount))
-target_height=$((descender_height + amount))
+for ((index = 0; index < ${#files[@]}; index++)); do
+    if (( amount > top_margins[index] )); then
+        echo "Cannot remove ${amount}px from the top of ${files[$index]} without cropping visible artwork." >&2
+        exit 1
+    fi
+done
 
 WORK_DIR="$(mktemp -d "$TARGET_DIR/.raise-descenders.XXXXXX")"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 for ((index = 0; index < ${#files[@]}; index++)); do
-    new_height="$target_height"
-    if (( heights[index] > new_height )); then
-        new_height="${heights[index]}"
-    fi
     magick "${files[$index]}" \
         -background white \
         -alpha remove \
         -alpha off \
+        -crop "${widths[$index]}x$((heights[index] - amount))+0+$amount" \
+        +repage \
         -gravity north \
-        -extent "${widths[$index]}x$new_height" \
+        -extent "${widths[$index]}x${heights[$index]}" \
         "$WORK_DIR/$index.png"
+done
+
+BACKUP_DIR="$SCRIPT_DIR/pngs-backup/lowercase"
+mkdir -p "$BACKUP_DIR"
+for file in "${files[@]}"; do
+    backup_file="$BACKUP_DIR/$(basename "$file")"
+    if [[ -e "$backup_file" ]]; then
+        if [[ ! -f "$backup_file" ]]; then
+            echo "Backup path is not a regular file: $backup_file" >&2
+            exit 1
+        fi
+    else
+        cp -p "$file" "$backup_file"
+    fi
 done
 
 for ((index = 0; index < ${#files[@]}; index++)); do
     mv -f "$WORK_DIR/$index.png" "${files[$index]}"
 done
 
-echo "Added up to ${amount}px of white space below non-descender lowercase letters in $TARGET_DIR."
+echo "Shifted non-descender lowercase glyphs up by ${amount}px, preserving image dimensions in $TARGET_DIR."

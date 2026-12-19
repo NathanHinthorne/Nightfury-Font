@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generator: visioncortex VTracer 1.0.0 -->
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="67" height="199">
-<path d="M6,56l5,1l2,7l0,4l3,1l1,50l4-2l13-13l7-8l4,1l5,4l2,6l-6,7l-2-1l1-3l-4,2l-7,6l-6-2l0,2l4,2l-1,2l-2,0l-2,4l-3,1l-1,2l0,7l7,11l2,0l3-5l4,1l10,9l7,8l8,7l3,3l-1,5l-3,1l-2-1l1,4l-2,2l-5-1L31,156l-1-2l-10-8l-3-4l0,24l-1,9l-6,5l-6-1l-3-3l-1-7L0,62l4-5Zm25,57l1,2l1-2Zm1,36l0,2l2-1Zm3,3l0,3l4,1Zm6,3l-2,2l3,1l1-3Z" fill="#000000"/>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="67" height="181">
+<path d="M6,26l5,1l2,7l0,4l3,1l1,50l4-2L34,74l7-8l4,1l5,4l2,6l-6,7l-2-1l1-3l-4,2l-7,6l-6-2l0,2l4,2l-1,2l-2,0l-2,4l-3,1l-1,2l0,7l7,11l2,0l3-5l4,1l10,9l7,8l8,7l3,3l-1,5l-3,1l-2-1l1,4l-2,2l-5-1L31,126l-1-2l-10-8l-3-4l0,24l-1,9l-6,5l-6-1l-3-3l-1-7L0,32l4-5ZM31,83l1,2l1-2Zm1,36l0,2l2-1Zm3,3l0,3l4,1Zm6,3l-2,2l3,1l1-3Z" fill="#000000"/>
 </svg>

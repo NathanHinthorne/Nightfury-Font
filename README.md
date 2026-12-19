@@ -32,6 +32,8 @@ output/                       Generated TrueType fonts
 build_font.py                 SVG-to-TTF font compiler
 convert.sh                    PNG-to-SVG conversion and font build pipeline
 normalize_glyph_pngs.sh       Normalize PNG glyph dimensions
+normalize_glyphs_to_min_height.sh
+                              Crop glyphs to the shortest image height
 raise_descenders.sh           Add baseline space below lowercase glyphs
 ```
 
@@ -110,8 +112,20 @@ Normalize every PNG to the maximum height or width in a folder:
 ./normalize_glyph_pngs.sh height pngs/lowercase
 ```
 
-For lowercase descender alignment, add space below non-descender letters
-(this script handles `g`, `j`, `p`, `q`, and `y` separately):
+Crop glyphs to the height of the shortest image in a folder:
+
+```bash
+./normalize_glyphs_to_min_height.sh top pngs/uppercase
+./normalize_glyphs_to_min_height.sh bottom pngs/lowercase
+```
+
+`top` removes excess from the top and preserves the bottom edge; `bottom`
+removes excess from the bottom and preserves the top edge.
+
+For lowercase descender alignment, shift non-descender letters upward by
+removing whitespace from the top and adding the same amount at the bottom.
+Image dimensions stay unchanged; the script refuses to crop visible artwork.
+It handles `g`, `j`, `p`, `q`, and `y` as descenders:
 
 ```bash
 ./raise_descenders.sh
@@ -122,6 +136,10 @@ You can provide a custom padding amount in pixels:
 ```bash
 ./raise_descenders.sh 20
 ```
+
+The destructive PNG scripts save the original image the first time it is
+edited under `pngs-backup/`, preserving the folder structure below `pngs/`.
+Existing backups are not overwritten.
 
 ## Font builder options
 
@@ -147,4 +165,7 @@ fully supported.
 
 ## License
 
-Nightfury Font is licensed under the [MIT License](LICENSE).
+Nightfury Font is licensed under the SIL Open Font License 1.1 ([OFL.txt](OFL.txt)).
+Each generated TTF embeds its copyright, full OFL text, and license URL in its
+name table, alongside the family and full font names. Repository tooling is
+also available under the [MIT License](LICENSE).

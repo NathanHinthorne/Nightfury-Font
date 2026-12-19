@@ -43,6 +43,7 @@ CHARACTER_SETS = {
 }
 
 UNITS_PER_EM = 1000
+LICENSE_URL = "https://openfontlicense.org/"
 
 
 def parse_length(value: str | None) -> float | None:
@@ -244,6 +245,11 @@ def build_font(
             file=sys.stderr,
         )
 
+    license_path = Path(__file__).with_name("OFL.txt")
+    license_text = license_path.read_text(encoding="utf-8").strip()
+    if not license_text:
+        raise ValueError(f"License file is empty: {license_path}")
+
     fb = FontBuilder(UNITS_PER_EM, isTTF=True)
     fb.setupGlyphOrder(glyph_order)
     fb.setupCharacterMap(cmap)
@@ -251,12 +257,15 @@ def build_font(
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=ascent, descent=descent)
     fb.setupNameTable({
+        "copyright": "Copyright (c) 2026, Nathan Hinthorne",
         "familyName": family_name,
         "styleName": "Regular",
         "uniqueFontIdentifier": f"{family_name} Regular",
         "fullName": f"{family_name} Regular",
         "psName": safe_postscript_name(family_name) + "-Regular",
         "version": "Version 1.0",
+        "licenseDescription": license_text,
+        "licenseInfoURL": LICENSE_URL,
     })
     fb.setupOS2(
         sTypoAscender=ascent,

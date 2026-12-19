@@ -38,6 +38,16 @@ case "$TARGET_DIR/" in
         ;;
 esac
 
+case "$TARGET_DIR/" in
+    "$SCRIPT_DIR/pngs/"*)
+        BACKUP_RELATIVE="${TARGET_DIR#"$SCRIPT_DIR/pngs/"}"
+        ;;
+    "$SCRIPT_DIR/"*)
+        BACKUP_RELATIVE="${TARGET_DIR#"$SCRIPT_DIR/"}"
+        ;;
+esac
+BACKUP_DIR="$SCRIPT_DIR/pngs-backup/$BACKUP_RELATIVE"
+
 if ! command -v magick >/dev/null 2>&1; then
     echo "ImageMagick 'magick' command was not found." >&2
     exit 1
@@ -89,6 +99,19 @@ for ((index = 0; index < ${#files[@]}; index++)); do
         -gravity "$gravity" \
         -extent "$geometry" \
         "$WORK_DIR/$index.png"
+done
+
+mkdir -p "$BACKUP_DIR"
+for file in "${files[@]}"; do
+    backup_file="$BACKUP_DIR/$(basename "$file")"
+    if [[ -e "$backup_file" ]]; then
+        if [[ ! -f "$backup_file" ]]; then
+            echo "Backup path is not a regular file: $backup_file" >&2
+            exit 1
+        fi
+    else
+        cp -p "$file" "$backup_file"
+    fi
 done
 
 for ((index = 0; index < ${#files[@]}; index++)); do
